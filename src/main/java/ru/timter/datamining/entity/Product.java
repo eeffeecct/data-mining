@@ -19,7 +19,7 @@ public class Product {
     @Column(nullable = false)
     private String title;
 
-    public Product(Long id, String title) {
+    public Product(String title) {
         this.title = title;
     }
 }
