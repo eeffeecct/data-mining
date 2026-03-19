@@ -20,33 +20,33 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (productRepo.count() > 0) return; // Не дублировать при перезапуске
+        if (productRepo.count() > 0) return; // не дублировать при перезапуске
 
         // 1. Создаем товары
-        Product iphone = productRepo.save(new Product("iPhone 15"));
-        Product caseMagsafe = productRepo.save(new Product("Чехол MagSafe"));
-        Product airpods = productRepo.save(new Product("AirPods Pro"));
-        Product charger = productRepo.save(new Product("Зарядка 20W"));
-        Product bread = productRepo.save(new Product("Хлеб"));
+        Product yandexStation = productRepo.save(new Product("Умная колонка Яндекс Станция Мини"));
+        Product yandexBulb = productRepo.save(new Product("Умная лампочка Яндекс"));
+        Product yandexHub = productRepo.save(new Product("Умный хаб Zigbee"));
+        Product yandexSocket = productRepo.save(new Product("Умная розетка Яндекс"));
+        Product powerStrip = productRepo.save(new Product("Сетевой фильтр"));
 
-        // 2. Генерируем 100 заказов с паттернами
+        // генерируем 100 заказов с паттернами
         for (int i = 0; i < 100; i++) {
             Order order = orderRepo.save(new Order());
 
-            // Паттерн 1: Кто берет iPhone, с вероятностью 80% берет Чехол
+            // паттерн 1: Кто берет Яндекс Станцию, с вероятностью 80% берет Лампочку
             if (Math.random() > 0.5) {
-                saveItem(order, iphone);
-                if (Math.random() > 0.2) saveItem(order, caseMagsafe); // 80% шанс
-                if (Math.random() > 0.5) saveItem(order, charger);     // 50% шанс
+                saveItem(order, yandexStation);
+                if (Math.random() > 0.2) saveItem(order, yandexBulb);   // 80% шанс
+                if (Math.random() > 0.5) saveItem(order, yandexSocket); // 50% шанс
             }
 
-            // Паттерн 2: AirPods часто берут с iPhone, но реже
+            // паттерн 2: Хаб часто берут для расширения системы умного дома
             if (Math.random() > 0.7) {
-                saveItem(order, airpods);
+                saveItem(order, yandexHub);
             }
 
-            // Шум (случайные покупки)
-            if (Math.random() > 0.9) saveItem(order, bread);
+            // шум
+            if (Math.random() > 0.9) saveItem(order, powerStrip);
         }
         System.out.println(">>> БАЗА ДАННЫХ ЗАПОЛНЕНА ТЕСТОВЫМИ ДАННЫМИ <<<");
     }
