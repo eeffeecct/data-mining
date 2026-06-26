@@ -38,4 +38,4 @@ docker compose -f docker-compose.prod.yml ps
 EOF
 
 echo ""
-echo ">>> Готово. Сайт доступен по адресу:  http://${SERVER_IP}:8080"
+echo ">>> Готово. Сайт доступен по адресу:  http://${SERVER_IP}:8090"

@@ -3,7 +3,6 @@
 services:
   db:
     image: postgres:15-alpine
-    container_name: datamining-db
     environment:
       POSTGRES_DB: mydatabase
       POSTGRES_USER: myuser
@@ -21,7 +20,6 @@ services:
 
   app:
     build: .
-    container_name: datamining-app
     depends_on:
       db:
         condition: service_healthy
@@ -31,7 +29,7 @@ services:
       SPRING_DATASOURCE_USERNAME: myuser
       SPRING_DATASOURCE_PASSWORD: mypassword
     ports:
-      - "8080:8080"
+      - "8090:8080"   # снаружи 8090 (8080 на сервере занят), внутри контейнера 8080
     restart: unless-stopped
 
 volumes:

@@ -30,7 +30,7 @@ docker compose -f docker-compose.prod.yml ps
 ```
 
 ## Проверить
-- Сайт: **http://130.49.143.205:8080**
+- Сайт: **http://130.49.143.205:8090**
 - Логи приложения: `docker compose -f docker-compose.prod.yml logs -f app`
 - Должна быть строка `>>> БАЗА ДАННЫХ ЗАПОЛНЕНА: 15 товаров, 500 заказов ... <<<`
 
@@ -39,9 +39,10 @@ docker compose -f docker-compose.prod.yml ps
 
 ## Заглянуть в БД на сервере
 Порт PostgreSQL наружу намеренно **не открыт** (небезопасно с дефолтным паролем).
-Посмотреть данные на сервере:
+Это отдельная БД приложения в Docker — с твоей существующей БД на сервере она не пересекается.
+Посмотреть данные:
 ```bash
-docker exec -it datamining-db psql -U myuser -d mydatabase -c "SELECT * FROM products;"
+docker compose -f docker-compose.prod.yml exec db psql -U myuser -d mydatabase -c "SELECT * FROM products;"
 ```
 
 ## ⚠️ Безопасность
