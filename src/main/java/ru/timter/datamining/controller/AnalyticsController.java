@@ -22,4 +22,11 @@ public class AnalyticsController {
     public List<AnalyticsRepository.ProductProjection> recommend(@PathVariable Long productId) {
         return analyticsService.getRecommendations(productId);
     }
+
+    // GET http://localhost:8080/api/analytics/insights/1
+    // Рекомендации + метрики ассоциативных правил (support / confidence / lift)
+    @GetMapping("/insights/{productId}")
+    public List<AnalyticsRepository.InsightProjection> insights(@PathVariable Long productId) {
+        return analyticsService.getInsights(productId);
+    }
 }

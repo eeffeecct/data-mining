@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СМАРТ МАРКЕТ — умный дом и техника</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1a1d27; --muted:#7a8194; --line:#ebedf2;
+    --brand:#6c4cf1; --brand-d:#5a3de0; --brand-bg:#f0ecff;
+    --red:#f5385d; --green:#1aa251; --amber:#f59e0b; --star:#ffb400;
+    --radius:16px; --shadow:0 6px 24px rgba(26,29,39,.08); --shadow-h:0 14px 36px rgba(26,29,39,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;font-size:15px}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  img,svg{display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top strip ---------- */
+  .topbar{background:#23262f;color:#c9ccd6;font-size:12.5px}
+  .topbar .wrap{display:flex;gap:20px;align-items:center;height:34px}
+  .topbar a:hover{color:#fff}
+  .topbar .sp{margin-left:auto;display:flex;gap:18px}
+
+  /* ---------- header ---------- */
+  header{background:var(--card);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;gap:18px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.2px}
+  .logo .mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#9b6cff);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .logo b{color:var(--brand)}
+  .catbtn{display:flex;align-items:center;gap:8px;background:var(--brand);color:#fff;border:0;
+    padding:11px 16px;border-radius:11px;font-weight:600;font-size:14px}
+  .catbtn:hover{background:var(--brand-d)}
+  .search{flex:1;display:flex;border:2px solid var(--brand);border-radius:11px;overflow:hidden}
+  .search input{flex:1;border:0;outline:0;padding:0 14px;font-size:14.5px}
+  .search button{border:0;background:var(--brand);color:#fff;padding:0 18px;font-weight:600}
+  .search button:hover{background:var(--brand-d)}
+  .hicons{display:flex;gap:6px}
+  .hicon{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);
+    background:none;border:0;padding:6px 10px;border-radius:10px;font-size:11px;position:relative}
+  .hicon:hover{color:var(--brand);background:var(--brand-bg)}
+  .hicon .ic{font-size:19px;line-height:1}
+  .badge-n{position:absolute;top:1px;right:6px;background:var(--red);color:#fff;font-size:10px;
+    min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    padding:0 4px;font-weight:700}
+  /* nav */
+  nav.cats{border-top:1px solid var(--line)}
+  nav.cats .wrap{display:flex;gap:4px;overflow-x:auto;height:46px;align-items:center;scrollbar-width:none}
+  nav.cats .wrap::-webkit-scrollbar{display:none}
+  .navlink{white-space:nowrap;padding:8px 13px;border-radius:9px;font-size:13.5px;color:var(--muted);font-weight:500}
+  .navlink:hover{background:var(--brand-bg);color:var(--brand)}
+  .navlink.active{background:var(--brand);color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{margin:22px 0 8px;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;
+    background:linear-gradient(120deg,#5a3de0,#8b5cff 60%,#b07bff);color:#fff;min-height:230px}
+  .hero .ht{padding:40px 44px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .hero h1{margin:0;font-size:34px;line-height:1.12;font-weight:800}
+  .hero p{margin:0;opacity:.92;font-size:15.5px;max-width:380px}
+  .hero .hbtn{align-self:flex-start;background:#fff;color:var(--brand-d);border:0;padding:13px 24px;
+    border-radius:12px;font-weight:700;font-size:15px}
+  .hero .hbtn:hover{transform:translateY(-1px)}
+  .hero .hart{position:relative;display:flex;align-items:center;justify-content:center}
+  .hero .hart .blob{position:absolute;width:230px;height:230px;background:rgba(255,255,255,.13);border-radius:50%}
+  .hero .hart svg{width:150px;height:150px;position:relative;filter:drop-shadow(0 12px 24px rgba(0,0,0,.25))}
+
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+  .trust .t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    display:flex;gap:12px;align-items:center}
+  .trust .t .e{font-size:22px}
+  .trust .t b{display:block;font-size:13.5px}
+  .trust .t span{font-size:12px;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin:30px 2px 16px}
+  .sec-h h2{font-size:23px;margin:0;font-weight:800}
+  .sec-h .cnt{color:var(--muted);font-size:13.5px}
+  .sec-h .link{margin-left:auto;color:var(--brand);font-weight:600;font-size:13.5px}
+
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:16px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;
+    display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:.16s;position:relative}
+  .pcard:hover{box-shadow:var(--shadow-h);transform:translateY(-3px);border-color:#e0e0ee}
+  .pthumb{position:relative;border-radius:12px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .pthumb svg{width:108px;height:108px}
+  .corner{position:absolute;top:9px;left:9px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;
+    padding:3px 8px;border-radius:7px}
+  .corner.new{background:var(--brand)}.corner.hit{background:var(--amber)}
+  .fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);
+    border:0;font-size:15px;display:flex;align-items:center;justify-content:center;color:#c2c6d2}
+  .fav:hover,.fav.on{color:var(--red)}
+  .prate{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+  .prate .s{color:var(--star)}
+  .ptitle{font-size:14px;line-height:1.3;font-weight:600;min-height:36px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pprice{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+  .pprice .now{font-size:20px;font-weight:800}
+  .pprice .old{font-size:13px;color:var(--muted);text-decoration:line-through}
+  .addbtn{border:0;background:var(--brand-bg);color:var(--brand);font-weight:700;font-size:13.5px;
+    padding:10px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+  .addbtn:hover{background:var(--brand);color:#fff}
+  .addbtn.in{background:var(--green);color:#fff}
+
+  /* ---------- product page ---------- */
+  #productView{display:none}
+  .crumbs{display:flex;gap:8px;color:var(--muted);font-size:13px;margin:20px 2px 14px;flex-wrap:wrap}
+  .crumbs a:hover{color:var(--brand)}
+  .pp{display:grid;grid-template-columns:440px 1fr;gap:30px;align-items:start}
+  .gallery{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .gmain{height:330px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .gmain svg{width:200px;height:200px}
+  .gthumbs{display:flex;gap:10px;margin-top:12px}
+  .gthumbs .gt{width:64px;height:64px;border-radius:10px;border:2px solid var(--line);display:flex;
+    align-items:center;justify-content:center;cursor:pointer}
+  .gthumbs .gt svg{width:38px;height:38px}
+  .gthumbs .gt.on{border-color:var(--brand)}
+  .pinfo h1{font-size:26px;margin:0 0 10px;font-weight:800;line-height:1.2}
+  .pmeta{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:18px}
+  .pmeta .s{color:var(--star)}
+  .instock{color:var(--green);font-weight:600}
+  .pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+  .pricebox .row1{display:flex;align-items:baseline;gap:12px}
+  .pricebox .now{font-size:32px;font-weight:800}
+  .pricebox .old{font-size:17px;color:var(--muted);text-decoration:line-through}
+  .pricebox .save{background:#ffe8ec;color:var(--red);font-weight:700;font-size:13px;padding:3px 9px;border-radius:7px}
+  .buyrow{display:flex;gap:12px;margin-top:16px}
+  .buyrow .big{flex:1;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:12px}
+  .buyrow .big:hover{background:var(--brand-d)}
+  .buyrow .big.in{background:var(--green)}
+  .buyrow .ghost{border:2px solid var(--brand);color:var(--brand);background:#fff;font-weight:700;padding:13px 22px;border-radius:12px}
+  .deliv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .deliv .d{display:flex;gap:10px;align-items:center;font-size:13px}
+  .deliv .d .e{font-size:18px}
+  .deliv .d b{display:block}.deliv .d span{color:var(--muted);font-size:12px}
+
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:34px 0 0}
+  .tab{padding:12px 18px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+  .tab.on{color:var(--brand);border-color:var(--brand)}
+  .tabbody{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:22px}
+  .specs{width:100%;border-collapse:collapse}
+  .specs td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+  .specs td:first-child{color:var(--muted);width:45%}
+  .review{padding:14px 0;border-bottom:1px solid var(--line)}
+  .review .rh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+  .review .av{width:34px;height:34px;border-radius:50%;background:var(--brand-bg);color:var(--brand);
+    display:flex;align-items:center;justify-content:center;font-weight:700}
+  .review .nm{font-weight:600;font-size:14px}.review .dt{color:var(--muted);font-size:12px}
+  .review .s{color:var(--star);font-size:13px}
+
+  /* bundle */
+  .bundle{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:30px}
+  .bundle h3{margin:0 0 4px;font-size:19px}
+  .bundle .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .brow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bitem{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center;cursor:pointer}
+  .bitem .bt{width:96px;height:96px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .bitem .bt svg{width:62px;height:62px}
+  .bitem .bn{font-size:11.5px;line-height:1.25;color:var(--muted);height:30px;overflow:hidden}
+  .bitem .bp{font-weight:700;font-size:13px}
+  .bplus{font-size:24px;color:var(--muted);font-weight:300}
+  .bsum{margin-left:auto;text-align:right;min-width:180px}
+  .bsum .lab{font-size:12.5px;color:var(--muted)}
+  .bsum .tot{font-size:26px;font-weight:800}
+  .bsum .told{font-size:14px;color:var(--muted);text-decoration:line-through}
+  .bsum button{margin-top:8px;border:0;background:var(--brand);color:#fff;font-weight:700;padding:12px 20px;border-radius:11px;width:100%}
+  .bsum button:hover{background:var(--brand-d)}
+
+  /* ---------- cart drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(20,22,30,.45);opacity:0;visibility:hidden;transition:.2s;z-index:50}
+  .overlay.show{opacity:1;visibility:visible}
+  .drawer{position:fixed;top:0;right:-440px;width:420px;max-width:92vw;height:100%;background:var(--bg);
+    z-index:60;transition:right .26s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+  .drawer.show{right:0}
+  .dhead{padding:20px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line)}
+  .dhead h3{margin:0;font-size:18px}
+  .dclose{border:0;background:none;font-size:22px;color:var(--muted);line-height:1}
+  .ditems{flex:1;overflow:auto;padding:14px}
+  .citem{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:10px}
+  .citem .ct{width:62px;height:62px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+  .citem .ct svg{width:42px;height:42px}
+  .citem .cmid{flex:1;min-width:0}
+  .citem .cn{font-size:13px;font-weight:600;line-height:1.25;margin-bottom:6px}
+  .citem .cp{font-weight:800}
+  .qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:15px;line-height:1}
+  .crm{border:0;background:none;color:var(--muted);font-size:12px;align-self:flex-start}
+  .crm:hover{color:var(--red)}
+  .dfoot{padding:18px 20px;background:var(--card);border-top:1px solid var(--line)}
+  .dfoot .srow{display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px}
+  .dfoot .srow.tot{font-size:19px;font-weight:800;margin:10px 0 14px}
+  .dfoot .checkout{width:100%;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:12px}
+  .dfoot .checkout:hover{background:var(--brand-d)}
+  .empty-c{text-align:center;color:var(--muted);padding:60px 20px}
+  .empty-c .e{font-size:46px;margin-bottom:10px}
+
+  /* toast */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#23262f;color:#fff;
+    padding:13px 22px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;visibility:hidden;transition:.25s;z-index:80;box-shadow:var(--shadow-h)}
+  .toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+  /* footer */
+  footer{background:#23262f;color:#aeb2c0;margin-top:50px;padding:42px 0 26px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;font-size:15px;margin:0 0 14px}
+  footer a{display:block;padding:5px 0;font-size:13.5px}
+  footer a:hover{color:#fff}
+  .fpay{display:flex;gap:8px;margin-top:14px}
+  .fpay span{background:#333744;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:600;color:#cfd2db}
+  .fbot{border-top:1px solid #333744;margin-top:30px;padding-top:18px;font-size:12.5px;color:#7d818f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media(max-width:900px){
+    .pp{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero .hart{display:none}
+    .trust{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>📍 Москва</span><a href="#">Доставка и оплата</a><a href="#">Гарантия</a>
+  <div class="sp"><a href="#">Отследить заказ</a><a href="#">8 800 555-35-35</a></div>
+</div></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#" onclick="goHome();return false">
+      <span class="mk">⌂</span><span>СМАРТ<b>МАРКЕТ</b></span>
+    </a>
+    <button class="catbtn" onclick="document.getElementById('catalogTop').scrollIntoView()">☰ Каталог</button>
+    <div class="search">
+      <input id="searchInput" placeholder="Поиск товаров: колонка, лампочка, датчик…"
+        oninput="onSearch(this.value)" onkeydown="if(event.key==='Enter')onSearch(this.value)">
+      <button onclick="onSearch(document.getElementById('searchInput').value)">Найти</button>
+    </div>
+    <div class="hicons">
+      <button class="hicon" onclick="toast('Войдите, чтобы сохранять заказы')"><span class="ic">👤</span>Войти</button>
+      <button class="hicon" onclick="toast('Избранное скоро появится')"><span class="ic">♡</span>Избранное<span id="favBadge" class="badge-n" style="display:none">0</span></button>
+      <button class="hicon" onclick="openCart()"><span class="ic">🛒</span>Корзина<span id="cartBadge" class="badge-n" style="display:none">0</span></button>
+    </div>
+  </div>
+  <nav class="cats"><div class="wrap" id="navCats"></div></nav>
+</header>
+
+<main class="wrap">
+  <!-- ======== CATALOG VIEW ======== -->
+  <div id="catalogView">
+    <section class="hero">
+      <div class="ht">
+        <h1>Умный дом<br>со скидкой до 30%</h1>
+        <p>Колонки, освещение, датчики и безопасность. Соберите экосистему, которая работает за вас.</p>
+        <button class="hbtn" onclick="document.getElementById('catalogTop').scrollIntoView()">В каталог →</button>
+      </div>
+      <div class="hart"><div class="blob"></div><div id="heroArt"></div></div>
+    </section>
+
+    <div class="trust">
+      <div class="t"><span class="e">🚚</span><div><b>Доставка завтра</b><span>по Москве бесплатно</span></div></div>
+      <div class="t"><span class="e">🛡️</span><div><b>Гарантия 2 года</b><span>на всю технику</span></div></div>
+      <div class="t"><span class="e">↩️</span><div><b>Возврат 14 дней</b><span>без вопросов</span></div></div>
+      <div class="t"><span class="e">💳</span><div><b>Оплата при получении</b><span>картой или наличными</span></div></div>
+    </div>
+
+    <div id="catalogTop"></div>
+    <div class="sec-h">
+      <h2 id="catTitle">Все товары</h2>
+      <span class="cnt" id="catCount"></span>
+      <a class="link" href="#" onclick="selectCat('all');return false">Сбросить фильтр</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- ======== PRODUCT VIEW ======== -->
+  <div id="productView"></div>
+</main>
+
+<!-- cart -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead"><h3>Корзина</h3><button class="dclose" onclick="closeCart()">✕</button></div>
+  <div class="ditems" id="cartItems"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#" style="color:#fff;margin-bottom:12px"><span class="mk">⌂</span><span>СМАРТ<b style="color:#b69bff">МАРКЕТ</b></span></a>
+        <p style="font-size:13px;line-height:1.6;max-width:260px">Магазин устройств для умного дома. Подбираем рекомендации на основе реальной истории покупок.</p>
+        <div class="fpay"><span>VISA</span><span>Mastercard</span><span>МИР</span><span>SberPay</span></div>
+      </div>
+      <div><h4>Покупателям</h4><a href="#">Как заказать</a><a href="#">Доставка и оплата</a><a href="#">Кредит и рассрочка</a><a href="#">Гарантия и возврат</a></div>
+      <div><h4>Компания</h4><a href="#">О нас</a><a href="#">Контакты</a><a href="#">Вакансии</a><a href="#">Магазины</a></div>
+      <div><h4>Помощь</h4><a href="#">Частые вопросы</a><a href="#">Поддержка</a><a href="#">Статус заказа</a><a href="#">Связаться с нами</a></div>
+    </div>
+    <div class="fbot"><span>© 2026 СМАРТ МАРКЕТ. Все права защищены.</span><span>Россия, Москва, ул. Примерная, 1</span></div>
+  </div>
+</footer>
+
+<script>
+/* ============ ИКОНКИ ТОВАРОВ (inline SVG) ============ */
+const ICONS = {
+  speaker:`<svg viewBox="0 0 64 64"><rect x="19" y="9" width="26" height="46" rx="9" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2.6"/><circle cx="32" cy="39" r="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.6"/><circle cx="32" cy="39" r="3.4" fill="#4f46e5"/><circle cx="32" cy="19" r="2.6" fill="#4f46e5"/></svg>`,
+  speaker2:`<svg viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="52" rx="11" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2.6"/><circle cx="32" cy="40" r="11" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.6"/><circle cx="32" cy="40" r="3.6" fill="#6d28d9"/><rect x="26" y="15" width="12" height="3.4" rx="1.7" fill="#6d28d9"/></svg>`,
+  tvbox:`<svg viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="20" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.6"/><circle cx="44" cy="34" r="3" fill="#2563eb"/><path d="M22 30l8 4-8 4z" fill="#2563eb"/></svg>`,
+  bulb:`<svg viewBox="0 0 64 64"><path d="M32 8c-10 0-17 7-17 16 0 6 3 10 7 13v6h20v-6c4-3 7-7 7-13 0-9-7-16-17-16z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.6"/><rect x="25" y="46" width="14" height="5" rx="2" fill="#f59e0b"/><rect x="26" y="53" width="12" height="4" rx="2" fill="#9ca3af"/></svg>`,
+  led:`<svg viewBox="0 0 64 64"><rect x="8" y="28" width="48" height="8" rx="4" fill="#1f2937"/><circle cx="16" cy="32" r="2.6" fill="#f43f5e"/><circle cx="26" cy="32" r="2.6" fill="#f59e0b"/><circle cx="36" cy="32" r="2.6" fill="#10b981"/><circle cx="46" cy="32" r="2.6" fill="#3b82f6"/></svg>`,
+  hub:`<svg viewBox="0 0 64 64"><rect x="18" y="18" width="28" height="28" rx="9" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.6"/><circle cx="32" cy="32" r="3.4" fill="#4338ca"/><path d="M24 32a8 8 0 0116 0M20 32a12 12 0 0124 0" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  motion:`<svg viewBox="0 0 64 64"><rect x="22" y="14" width="20" height="20" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2.6"/><circle cx="32" cy="24" r="4" fill="#059669"/><path d="M26 44c2 4 10 4 12 0M22 50c4 6 16 6 20 0" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  leak:`<svg viewBox="0 0 64 64"><rect x="18" y="16" width="28" height="20" rx="7" fill="#cffafe" stroke="#0891b2" stroke-width="2.6"/><circle cx="32" cy="26" r="3" fill="#0891b2"/><path d="M32 40c-4 5-7 8-7 12a7 7 0 0014 0c0-4-3-7-7-12z" fill="#67e8f9" stroke="#0891b2" stroke-width="2.4"/></svg>`,
+  door:`<svg viewBox="0 0 64 64"><rect x="16" y="14" width="14" height="36" rx="4" fill="#e9d5ff" stroke="#7c3aed" stroke-width="2.6"/><rect x="34" y="20" width="12" height="24" rx="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.6"/><circle cx="26" cy="32" r="2.4" fill="#7c3aed"/></svg>`,
+  socket:`<svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2.6"/><rect x="28" y="26" width="3.4" height="9" rx="1.7" fill="#d97706"/><rect x="33" y="26" width="3.4" height="9" rx="1.7" fill="#d97706"/><circle cx="32" cy="40" r="1.8" fill="#d97706"/></svg>`,
+  pilot:`<svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="14" rx="7" fill="#e5e7eb" stroke="#4b5563" stroke-width="2.6"/><circle cx="20" cy="33" r="3.2" fill="none" stroke="#4b5563" stroke-width="2"/><circle cx="32" cy="33" r="3.2" fill="none" stroke="#4b5563" stroke-width="2"/><rect x="42" y="29" width="8" height="8" rx="2" fill="#ef4444"/></svg>`,
+  vacuum:`<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.6"/><path d="M14 28a22 22 0 0136 0" fill="#bae6fd"/><circle cx="32" cy="34" r="6" fill="#fff" stroke="#0369a1" stroke-width="2.4"/><circle cx="24" cy="20" r="2.2" fill="#0369a1"/></svg>`,
+  thermostat:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2.6"/><circle cx="32" cy="32" r="13" fill="#fff" stroke="#dc2626" stroke-width="2.2"/><text x="32" y="37" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">21°</text></svg>`,
+  camera:`<svg viewBox="0 0 64 64"><rect x="12" y="22" width="34" height="20" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.6"/><circle cx="29" cy="32" r="7" fill="#fff" stroke="#1d4ed8" stroke-width="2.4"/><circle cx="29" cy="32" r="2.6" fill="#1d4ed8"/><path d="M46 28l8-5v18l-8-5z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.2"/></svg>`,
+  lock:`<svg viewBox="0 0 64 64"><rect x="18" y="30" width="28" height="22" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.6"/><path d="M24 30v-6a8 8 0 0116 0v6" fill="none" stroke="#b45309" stroke-width="2.6"/><circle cx="32" cy="40" r="3.2" fill="#b45309"/><rect x="30.5" y="41" width="3" height="6" rx="1.5" fill="#b45309"/></svg>`,
+};
+const TINT = {
+  speaker:'#eef2ff',speaker2:'#f5f3ff',tvbox:'#eff6ff',bulb:'#fffbeb',led:'#f8fafc',hub:'#eef2ff',
+  motion:'#ecfdf5',leak:'#ecfeff',door:'#faf5ff',socket:'#fffbeb',pilot:'#f9fafb',vacuum:'#f0f9ff',
+  thermostat:'#fef2f2',camera:'#eff6ff',lock:'#fffbeb'
+};
+
+/* ============ МЕТА-ДАННЫЕ КАТАЛОГА (цены/рейтинг/категория — оформление) ============ */
+const META = {
+ "Умная колонка Яндекс Станция Мини":{cat:"Умные колонки",price:7990,old:9990,rating:4.8,reviews:1240,icon:"speaker",tag:"Хит",blurb:"Компактная умная колонка с голосовым помощником Алиса. Управляет всем умным домом голосом.",specs:[["Голосовой помощник","Алиса"],["Подключение","Wi-Fi, Bluetooth"],["Мощность","3 Вт"],["Управление умным домом","Да"]]},
+ "Умная колонка Яндекс Станция 2":{cat:"Умные колонки",price:17990,old:21990,rating:4.9,reviews:860,icon:"speaker2",tag:"Новинка",blurb:"Флагманская колонка с объёмным звуком и встроенным Zigbee-хабом для датчиков.",specs:[["Голосовой помощник","Алиса"],["Встроенный хаб","Zigbee"],["Мощность","30 Вт"],["Звук","Room correction"]]},
+ "Умная ТВ-приставка":{cat:"ТВ и медиа",price:5490,rating:4.7,reviews:540,icon:"tvbox",blurb:"Превращает любой телевизор в умный: 4K, голосовой пульт, тысячи приложений.",specs:[["Разрешение","4K HDR"],["Память","2/16 ГБ"],["Пульт","Голосовой"],["ОС","Android TV"]]},
+ "Умная лампочка Яндекс E27":{cat:"Освещение",price:1290,old:1690,rating:4.7,reviews:2100,icon:"bulb",blurb:"Лампочка с 16 млн цветов и регулировкой яркости. Управляется голосом и по расписанию.",specs:[["Цоколь","E27"],["Яркость","806 лм"],["Цвета","16 млн"],["Подключение","Wi-Fi"]]},
+ "Умная LED-лента 5 м":{cat:"Освещение",price:2290,rating:4.6,reviews:770,icon:"led",blurb:"Гибкая подсветка с динамичными сценами. Идеально для ТВ-зоны, стола и потолка.",specs:[["Длина","5 м"],["Цвета","RGB"],["Сцены","Музыка, рассвет"],["Питание","USB / 12В"]]},
+ "Умный хаб Zigbee":{cat:"Датчики и хабы",price:2990,rating:4.8,reviews:430,icon:"hub",blurb:"Центральный шлюз для всех Zigbee-датчиков. Объединяет до 100 устройств в одну систему.",specs:[["Протокол","Zigbee 3.0"],["Устройств","до 100"],["Подключение","Wi-Fi / LAN"],["Локальные сценарии","Да"]]},
+ "Датчик движения Aqara":{cat:"Датчики и хабы",price:1490,rating:4.7,reviews:690,icon:"motion",blurb:"Включает свет при входе и отправляет уведомления о движении. Работает 2 года от батарейки.",specs:[["Угол обзора","170°"],["Дальность","7 м"],["Питание","CR2450"],["Протокол","Zigbee"]]},
+ "Датчик протечки воды":{cat:"Датчики и хабы",price:1190,rating:4.8,reviews:510,icon:"leak",blurb:"Мгновенно оповещает о протечке и может перекрыть воду. Спасает от затопления.",specs:[["Срабатывание","< 1 сек"],["Питание","CR2032"],["Защита","IP67"],["Протокол","Zigbee"]]},
+ "Датчик открытия двери и окон":{cat:"Безопасность",price:1090,rating:4.6,reviews:480,icon:"door",blurb:"Знает, открыта ли дверь или окно. Запускает сценарии и охрану.",specs:[["Зазор срабатывания","22 мм"],["Питание","CR1632"],["Журнал событий","Да"],["Протокол","Zigbee"]]},
+ "Умная розетка Яндекс":{cat:"Розетки и питание",price:1590,old:1990,rating:4.7,reviews:1530,icon:"socket",tag:"Хит",blurb:"Включает любую технику голосом и по таймеру. Считает потребление электроэнергии.",specs:[["Нагрузка","16 А / 3.5 кВт"],["Мониторинг энергии","Да"],["Таймер","Да"],["Подключение","Wi-Fi"]]},
+ "Сетевой фильтр Pilot":{cat:"Розетки и питание",price:990,rating:4.5,reviews:320,icon:"pilot",blurb:"Защита техники от скачков напряжения. 5 розеток и USB-порты.",specs:[["Розеток","5"],["USB","2 порта"],["Защита","от перегрузки"],["Длина","1.8 м"]]},
+ "Робот-пылесос":{cat:"Техника",price:24990,old:29990,rating:4.6,reviews:410,icon:"vacuum",tag:"Хит",blurb:"Сухая и влажная уборка с лазерной навигацией. Управляется голосом и строит карту квартиры.",specs:[["Навигация","Лазерный LDS"],["Всасывание","4000 Па"],["Влажная уборка","Да"],["Автономность","180 мин"]]},
+ "Умный термостат":{cat:"Климат",price:4990,rating:4.7,reviews:230,icon:"thermostat",blurb:"Поддерживает идеальную температуру и экономит на отоплении до 25%.",specs:[["Управление","Голос / приложение"],["Расписание","Да"],["Геолокация","Да"],["Совместимость","Zigbee"]]},
+ "Умная камера видеонаблюдения":{cat:"Безопасность",price:3990,old:4990,rating:4.7,reviews:980,icon:"camera",blurb:"Full HD камера с ночным видением и детекцией движения. Запись в облако и на карту.",specs:[["Разрешение","1080p"],["Ночь","ИК до 10 м"],["Угол","110°"],["Хранение","microSD / облако"]]},
+ "Умный дверной замок":{cat:"Безопасность",price:14990,rating:4.8,reviews:270,icon:"lock",tag:"Новинка",blurb:"Открывается отпечатком, кодом, картой или через приложение. Журнал всех входов.",specs:[["Способы открытия","5"],["Отпечатков","до 100"],["Питание","аккумулятор"],["Тревога","при взломе"]]},
+};
+
+const rub = n => n.toLocaleString("ru-RU").replace(/,/g," ")+" ₽";
+const NAV = ["Все товары","Умные колонки","Освещение","Датчики и хабы","Безопасность","Розетки и питание","Климат","ТВ и медиа","Техника"];
+
+let PRODUCTS=[], BY_ID={}, BY_TITLE={}, cart={}, curCat='all', curSearch='';
+
+function meta(t){ return META[t] || {cat:"Прочее",price:1990,rating:4.5,reviews:10,icon:"hub",blurb:"",specs:[]}; }
+
+async function init(){
+  const raw = await fetch("/api/products").then(r=>r.json()).catch(()=>[]);
+  PRODUCTS = raw.map(p=>({id:p.id, title:p.title, ...meta(p.title)}));
+  PRODUCTS.forEach(p=>{BY_ID[p.id]=p; BY_TITLE[p.title]=p;});
+  document.getElementById("heroArt").innerHTML = ICONS.speaker2;
+  renderNav(); renderCatalog();
+  const pid = new URLSearchParams(location.search).get('product');
+  if(pid && BY_ID[pid]) openProduct(+pid);
+}
+window.addEventListener('popstate',()=>{ const pid=new URLSearchParams(location.search).get('product'); if(pid&&BY_ID[pid])openProduct(+pid); else goHome(); });
+function renderNav(){
+  document.getElementById("navCats").innerHTML = NAV.map(c=>{
+    const key = c==="Все товары"?"all":c;
+    return `<a class="navlink${(curCat===key||(key==='all'&&curCat==='all'))?' active':''}" href="#" onclick="selectCat('${key.replace(/'/g,"\\'")}');return false">${c}</a>`;
+  }).join("");
+}
+function selectCat(c){ curCat=c; curSearch=''; document.getElementById("searchInput").value=''; goHome(); renderNav(); renderCatalog(); document.getElementById("catalogTop").scrollIntoView(); }
+function onSearch(v){ curSearch=v.trim().toLowerCase(); curCat='all'; goHome(); renderNav(); renderCatalog(); }
+
+function renderCatalog(){
+  let list = PRODUCTS;
+  if(curCat!=='all') list = list.filter(p=>p.cat===curCat);
+  if(curSearch) list = list.filter(p=>p.title.toLowerCase().includes(curSearch));
+  document.getElementById("catTitle").textContent = curSearch? `Поиск: «${curSearch}»` : (curCat==='all'?'Все товары':curCat);
+  document.getElementById("catCount").textContent = `${list.length} ${plural(list.length,'товар','товара','товаров')}`;
+  document.getElementById("grid").innerHTML = list.map(card).join("") || `<p style="color:var(--muted)">Ничего не найдено.</p>`;
+}
+function plural(n,a,b,c){const m=n%100,d=n%10;return m>10&&m<20?c:d===1?a:d>1&&d<5?b:c;}
+
+function card(p){
+  const disc = p.old? Math.round((1-p.price/p.old)*100):0;
+  const corner = disc? `<span class="corner">-${disc}%</span>` : (p.tag? `<span class="corner ${p.tag==='Новинка'?'new':'hit'}">${p.tag}</span>`:'');
+  return `<div class="pcard" onclick="navProduct(${p.id})">
+    <div class="pthumb" style="background:${TINT[p.icon]||'#f3f4f6'}">${corner}
+      <button class="fav" onclick="event.stopPropagation();this.classList.toggle('on');toast('Добавлено в избранное')">♡</button>
+      ${ICONS[p.icon]||''}
+    </div>
+    <div class="prate"><span class="s">★</span> ${p.rating} <span>· ${p.reviews} отзывов</span></div>
+    <div class="ptitle">${p.title}</div>
+    <div class="pprice"><span class="now">${rub(p.price)}</span>${p.old?`<span class="old">${rub(p.old)}</span>`:''}</div>
+    <button class="addbtn ${cart[p.id]?'in':''}" onclick="event.stopPropagation();addToCart(${p.id})">${cart[p.id]?'✓ В корзине':'＋ В корзину'}</button>
+  </div>`;
+}
+
+/* ============ СТРАНИЦА ТОВАРА ============ */
+async function openProduct(id){
+  const p = BY_ID[id]; if(!p) return;
+  window.scrollTo({top:0});
+  document.getElementById("catalogView").style.display="none";
+  const v = document.getElementById("productView"); v.style.display="block";
+  const disc = p.old? Math.round((1-p.price/p.old)*100):0;
+  v.innerHTML = `
+    <div class="crumbs"><a href="#" onclick="goHome();return false">Главная</a> ›
+      <a href="#" onclick="selectCat('${p.cat.replace(/'/g,"\\'")}');return false">${p.cat}</a> › <span>${p.title}</span></div>
+    <div class="pp">
+      <div class="gallery">
+        <div class="gmain" id="gmain" style="background:${TINT[p.icon]}">${ICONS[p.icon]}</div>
+        <div class="gthumbs" id="gthumbs">
+          ${['#ffffff',TINT[p.icon],'#f1f5f9'].map((bg,i)=>`<div class="gt ${i===0?'on':''}" style="background:${bg}" onclick="swapG(this,'${bg}')">${ICONS[p.icon]}</div>`).join('')}
+        </div>
+      </div>
+      <div class="pinfo">
+        <h1>${p.title}</h1>
+        <div class="pmeta"><span><span class="s">★</span> ${p.rating} · ${p.reviews} отзывов</span><span class="instock">● В наличии</span><span>Артикул: ${100000+p.id*37}</span></div>
+        <div class="pricebox">
+          <div class="row1"><span class="now">${rub(p.price)}</span>${p.old?`<span class="old">${rub(p.old)}</span><span class="save">−${disc}%</span>`:''}</div>
+          <div class="buyrow">
+            <button class="big ${cart[p.id]?'in':''}" id="buyBig" onclick="addToCart(${p.id})">${cart[p.id]?'✓ В корзине':'В корзину'}</button>
+            <button class="ghost" onclick="addToCart(${p.id});openCart()">Купить сейчас</button>
+          </div>
+          <div class="deliv">
+            <div class="d"><span class="e">🚚</span><div><b>Завтра</b><span>бесплатно по Москве</span></div></div>
+            <div class="d"><span class="e">🏬</span><div><b>Самовывоз</b><span>сегодня из 12 точек</span></div></div>
+            <div class="d"><span class="e">🛡️</span><div><b>Гарантия 2 года</b><span>официальная</span></div></div>
+            <div class="d"><span class="e">💳</span><div><b>Рассрочка 0%</b><span>на 6 месяцев</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" onclick="swapTab(this,0)">Описание</div>
+      <div class="tab" onclick="swapTab(this,1)">Характеристики</div>
+      <div class="tab" onclick="swapTab(this,2)">Отзывы (${p.reviews})</div>
+    </div>
+    <div class="tabbody" id="tab0">${p.blurb}</div>
+    <div class="tabbody" id="tab1" style="display:none"><table class="specs">${p.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('')}</table></div>
+    <div class="tabbody" id="tab2" style="display:none">${reviews(p)}</div>
+
+    <div id="bundle"></div>
+    <div class="sec-h" style="margin-top:34px"><h2>С этим товаром покупают</h2><span class="cnt">подобрано на основе истории заказов</span></div>
+    <div class="grid" id="recGrid"><p style="color:var(--muted)">Подбираем рекомендации…</p></div>
+  `;
+  loadRecs(id);
+}
+function swapG(el,bg){ document.querySelectorAll('.gt').forEach(g=>g.classList.remove('on')); el.classList.add('on'); document.getElementById('gmain').style.background=bg; }
+function swapTab(el,i){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); [0,1,2].forEach(n=>document.getElementById('tab'+n).style.display=n===i?'block':'none'); }
+function reviews(p){
+  const data=[["Алексей","2 недели назад",5,"Поставил за 10 минут, работает идеально. Голосом управляется без нареканий."],
+              ["Марина","месяц назад",5,"Качество отличное, упаковка аккуратная. Рекомендую к покупке!"],
+              ["Дмитрий","2 месяца назад",4,"За свои деньги — топ. Немного разбирался с приложением, но всё интуитивно."]];
+  return data.map(r=>`<div class="review"><div class="rh"><div class="av">${r[0][0]}</div><div><div class="nm">${r[0]}</div><div class="dt">${r[1]}</div></div><div class="s" style="margin-left:auto">${'★'.repeat(r[2])}${'☆'.repeat(5-r[2])}</div></div><div style="font-size:14px;color:#3a3f4d">${r[3]}</div></div>`).join('');
+}
+
+/* рекомендации питает движок Data Mining: /api/analytics/insights/{id} */
+async function loadRecs(id){
+  let recs=[];
+  try{ recs = await fetch(`/api/analytics/insights/${id}`).then(r=>r.json()); }catch(e){}
+  recs = (recs||[]).map(r=>BY_ID[r.productId]).filter(Boolean);
+  const grid = document.getElementById("recGrid");
+  if(!grid) return;
+  if(recs.length===0){ grid.innerHTML = `<p style="color:var(--muted)">Этот товар обычно покупают отдельно.</p>`; document.getElementById("bundle").innerHTML=''; return; }
+  grid.innerHTML = recs.map(card).join("");
+  renderBundle(BY_ID[id], recs.slice(0,2));
+}
+function renderBundle(p, extra){
+  if(!extra.length){ document.getElementById("bundle").innerHTML=''; return; }
+  const items=[p,...extra];
+  const total=items.reduce((s,x)=>s+x.price,0);
+  const bundle=Math.round(total*0.93/10)*10;
+  document.getElementById("bundle").innerHTML = `<div class="bundle">
+    <h3>Часто покупают вместе</h3>
+    <div class="sub">Готовый комплект — выгоднее, чем по отдельности</div>
+    <div class="brow">
+      ${items.map((x,i)=>`${i?'<span class="bplus">+</span>':''}<div class="bitem" onclick="navProduct(${x.id})">
+        <div class="bt" style="background:${TINT[x.icon]}">${ICONS[x.icon]}</div>
+        <div class="bn">${x.title}</div><div class="bp">${rub(x.price)}</div></div>`).join('')}
+      <div class="bsum"><div class="lab">Цена комплекта</div><div class="tot">${rub(bundle)}</div>
+        <div class="told">${rub(total)}</div>
+        <button onclick="addBundle([${items.map(x=>x.id).join(',')}])">Добавить комплект</button></div>
+    </div></div>`;
+}
+function addBundle(ids){ ids.forEach(id=>cart[id]=(cart[id]||0)+1); syncCart(); toast(`Комплект из ${ids.length} товаров в корзине`); }
+
+function navProduct(id){ history.pushState({},'',`?product=${id}`); openProduct(id); }
+function goHome(){ if(location.search) history.replaceState({},'','./'); document.getElementById("productView").style.display="none"; document.getElementById("catalogView").style.display="block"; }
+
+/* ============ КОРЗИНА ============ */
+function addToCart(id){ cart[id]=(cart[id]||0)+1; syncCart(); toast("Товар добавлен в корзину"); }
+function syncCart(){
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const b=document.getElementById("cartBadge"); b.style.display=n?'flex':'none'; b.textContent=n;
+  renderCatalog(); // обновить кнопки «в корзине»
+  const bb=document.getElementById("buyBig"); // если открыта карточка
+  if(document.getElementById("productView").style.display==="block"){
+    const cur=document.querySelector(".crumbs span")?.textContent;
+    const p=BY_TITLE[cur];
+    if(p&&bb){ bb.classList.toggle('in',!!cart[p.id]); bb.textContent=cart[p.id]?'✓ В корзине':'В корзину'; }
+  }
+  if(document.getElementById("drawer").classList.contains("show")) renderCart();
+}
+function openCart(){ renderCart(); document.getElementById("overlay").classList.add("show"); document.getElementById("drawer").classList.add("show"); }
+function closeCart(){ document.getElementById("overlay").classList.remove("show"); document.getElementById("drawer").classList.remove("show"); }
+function renderCart(){
+  const ids=Object.keys(cart);
+  const items=document.getElementById("cartItems"), foot=document.getElementById("cartFoot");
+  if(!ids.length){ items.innerHTML=`<div class="empty-c"><div class="e">🛒</div>Корзина пуста<br><span style="font-size:13px">Добавьте товары из каталога</span></div>`; foot.innerHTML=''; return; }
+  items.innerHTML = ids.map(id=>{const p=BY_ID[id],q=cart[id];return `<div class="citem">
+    <div class="ct" style="background:${TINT[p.icon]}">${ICONS[p.icon]}</div>
+    <div class="cmid"><div class="cn">${p.title}</div><div class="cp">${rub(p.price*q)}</div>
+      <div class="qty"><button onclick="chQty(${id},-1)">−</button><b>${q}</b><button onclick="chQty(${id},1)">＋</button></div></div>
+    <button class="crm" onclick="rmCart(${id})">Удалить</button></div>`;}).join('');
+  const sum=ids.reduce((s,id)=>s+BY_ID[id].price*cart[id],0);
+  foot.innerHTML=`<div class="srow"><span>Товары (${Object.values(cart).reduce((a,b)=>a+b,0)})</span><span>${rub(sum)}</span></div>
+    <div class="srow"><span>Доставка</span><span style="color:var(--green)">Бесплатно</span></div>
+    <div class="srow tot"><span>Итого</span><span>${rub(sum)}</span></div>
+    <button class="checkout" onclick="checkout()">Оформить заказ</button>`;
+}
+function chQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; syncCart(); }
+function rmCart(id){ delete cart[id]; syncCart(); }
+function checkout(){ cart={}; syncCart(); closeCart(); toast("✅ Заказ оформлен! Доставим завтра."); }
+
+/* ============ toast ============ */
+let toastT;
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2200); }
+
+init();
+</script>
+</body>
+</html>

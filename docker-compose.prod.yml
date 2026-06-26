@@ -1,0 +1,38 @@
+# Продакшн-стек для сервера: PostgreSQL + Spring Boot приложение.
+# Запуск на сервере:  docker compose -f docker-compose.prod.yml up -d --build
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: datamining-db
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d mydatabase"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    # Порт БД наружу НЕ открываем — приложение ходит к ней по внутренней сети Docker.
+    # (открывать 5432 в интернет с таким паролем небезопасно)
+
+  app:
+    build: .
+    container_name: datamining-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Spring Boot подхватит эти переменные и переопределит application.yaml
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydatabase
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: mypassword
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

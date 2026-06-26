@@ -14,4 +14,8 @@ public class AnalyticsService {
     public List<AnalyticsRepository.ProductProjection> getRecommendations(Long productId) {
         return analyticsRepository.findAssociatedProducts(productId);
     }
+
+    public List<AnalyticsRepository.InsightProjection> getInsights(Long productId) {
+        return analyticsRepository.findInsights(productId);
+    }
 }
